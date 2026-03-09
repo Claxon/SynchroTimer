@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SynchroTimer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="timer-page">
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Error overlay -->
+  <div id="errorOverlay" class="error-overlay" style="display:none">
+    <div class="error-card">
+      <h2>Timer Not Found</h2>
+      <p>This timer doesn't exist or has expired.</p>
+      <a href="/" class="btn btn-primary">Go Home</a>
+    </div>
+  </div>
+
+  <div class="timer-container" id="timerContainer">
+    <!-- Header -->
+    <div class="timer-header">
+      <a href="/" class="logo-small">SYNCHRO<span>TIMER</span></a>
+      <div class="header-right">
+        <div class="viewer-badge">
+          <span class="pulse-dot"></span>
+          <span id="viewerCount">0</span> connected
+        </div>
+        <div class="timer-id-badge">
+          <span class="label">ID</span>
+          <span class="code" id="timerCode">-----</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timer Display -->
+    <div class="timer-display" id="timerDisplay">
+      <svg class="progress-ring" viewBox="0 0 264 264">
+        <defs>
+          <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="var(--ring-color-1, #00e5ff)" />
+            <stop offset="100%" stop-color="var(--ring-color-2, #7c4dff)" />
+          </linearGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <circle class="progress-bg" cx="132" cy="132" r="120" />
+        <circle class="progress-bar" id="progressBar" cx="132" cy="132" r="120"
+          stroke-dasharray="753.98"
+          stroke-dashoffset="0" />
+      </svg>
+      <div class="timer-center">
+        <div class="timer-digits" id="timerDigits">
+          <span class="minutes" id="minutesDisplay">02</span><span class="colon">:</span><span class="seconds" id="secondsDisplay">00</span>
+        </div>
+        <div class="timer-status" id="timerStatus">CONNECTING...</div>
+      </div>
+    </div>
+
+    <!-- Host Controls -->
+    <div class="controls" id="hostControls" style="display:none">
+      <div class="duration-presets" id="durationPresets">
+        <button class="preset" data-duration="30">30s</button>
+        <button class="preset" data-duration="60">1m</button>
+        <button class="preset active" data-duration="120">2m</button>
+        <button class="preset" data-duration="300">5m</button>
+        <button class="preset" data-duration="600">10m</button>
+      </div>
+
+      <div class="custom-duration">
+        <label>Custom:</label>
+        <input type="number" id="customMin" min="0" max="1439" value="" placeholder="min">
+        <span class="colon-label">:</span>
+        <input type="number" id="customSec" min="0" max="59" value="" placeholder="sec">
+        <button id="setCustomBtn" class="btn btn-small btn-ghost">Set</button>
+      </div>
+
+      <div class="control-buttons" id="controlButtons">
+        <button id="startBtn" class="btn btn-success btn-control">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Start
+        </button>
+        <button id="stopBtn" class="btn btn-warning btn-control" style="display:none">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          Pause
+        </button>
+        <button id="resetBtn" class="btn btn-danger btn-control" style="display:none">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Share Section -->
+    <div class="share-section" id="shareSection">
+      <div class="qr-container">
+        <img id="qrCode" width="140" height="140" alt="QR Code">
+      </div>
+      <div class="share-info">
+        <div class="share-row">
+          <label>Share Link</label>
+          <div class="copy-field">
+            <input type="text" id="shareLink" readonly>
+            <button id="copyLinkBtn" class="btn btn-small btn-ghost">Copy</button>
+          </div>
+        </div>
+        <div class="share-row">
+          <label>Timer ID</label>
+          <span class="share-code" id="shareCode">-----</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-actions">
+      <button id="popoutBtn" class="btn btn-ghost btn-small">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Pop Out Window
+      </button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/timer.js"></script>
+</body>
+</html>

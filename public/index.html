@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SynchroTimer - Synchronized Auction Timer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="landing">
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="landing-content">
+      <h1 class="logo">SYNCHRO<span>TIMER</span></h1>
+      <p class="tagline">Perfectly synchronized countdown timers for live auctions</p>
+
+      <div class="landing-card">
+        <button id="createBtn" class="btn btn-primary btn-large">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Create Timer
+        </button>
+
+        <div class="divider"><span>or join existing</span></div>
+
+        <div class="join-form">
+          <input type="text" id="joinCode" placeholder="Enter 5-digit code" maxlength="5" pattern="[0-9]*" inputmode="numeric" autocomplete="off">
+          <button id="joinBtn" class="btn btn-secondary">Join</button>
+        </div>
+        <p id="joinError" class="error-text" style="display:none"></p>
+      </div>
+
+      <div class="landing-features">
+        <div class="feature">
+          <div class="feature-icon">&#9201;</div>
+          <span>Real-time sync</span>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">&#128279;</div>
+          <span>Share via link or QR</span>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">&#127916;</div>
+          <span>Built for streams</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
