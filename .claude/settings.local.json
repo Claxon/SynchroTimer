@@ -1,7 +1,29 @@
 {
   "permissions": {
     "allow": [
-      "WebFetch(domain:popup-timer.com)"
+      "WebFetch(domain:popup-timer.com)",
+      "Bash(npm install:*)",
+      "Bash(where.exe node:*)",
+      "Bash(where.exe npm:*)",
+      "Bash(cmd.exe /c \"where npm\")",
+      "Bash(cmd.exe /c \"node --version\")",
+      "Read(//c/Users/Thoma/AppData/Roaming/**)",
+      "Read(//c/Users/Thoma/**)",
+      "Read(//c//**)",
+      "Read(//c/Users/Thoma/AppData/Local/**)",
+      "Bash(export PATH=\"/c/Users/Thoma/AppData/Roaming/NodeJs:$PATH\")",
+      "Bash(npm --version)",
+      "Bash(\"/c/Program Files/Unity/Hub/Editor/2022.3.46f1/Editor/Data/PlaybackEngines/WebGLSupport/BuildTools/Emscripten/node/node.exe\" --version)",
+      "Bash(export PATH=\"/c/Program Files/Unity/Hub/Editor/2022.3.46f1/Editor/Data/PlaybackEngines/WebGLSupport/BuildTools/Emscripten/node:$PATH\")",
+      "Bash(node server.js)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(netstat -ano)",
+      "Bash(taskkill //PID 20436 //F)",
+      "Bash(zip -r ../SynchroTimer.zip . -x \"./node_modules/*\" \"./.claude/*\")",
+      "Bash(powershell.exe -Command \"Get-ChildItem -Path . -Exclude 'node_modules','.claude' | Compress-Archive -DestinationPath '../SynchroTimer.zip' -Force\")",
+      "Bash(cp \"C:\\\\Users\\\\Thoma\\\\Downloads\\\\SynchroTimer-main\\\\SynchroTimer-main/.claude/launch.json\" \"C:\\\\Users\\\\Thoma\\\\OneDrive\\\\development\\\\SynchroTimer/.claude/launch.json\")",
+      "Bash(cp \"C:\\\\Users\\\\Thoma\\\\Downloads\\\\SynchroTimer-main\\\\SynchroTimer-main/.claude/settings.local.json\" \"C:\\\\Users\\\\Thoma\\\\OneDrive\\\\development\\\\SynchroTimer/.claude/settings.local.json\")"
     ]
   }
 }

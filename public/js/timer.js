@@ -208,7 +208,7 @@
   // Use renderTimeFromMs everywhere (it re-queries DOM, safe after restore)
   function renderTime(ms) { renderTimeFromMs(ms); }
 
-  // --- Finished ---
+  // --- Finished (stream delay phase) ---
   function onTimerFinished() {
     state.timerState = 'finished';
     cancelAnimationFrame(animFrameId);
@@ -218,12 +218,41 @@
     timerDisplay.classList.remove('warning', 'critical');
     timerDisplay.classList.add('finished');
 
-    timerDigits.innerHTML = '<span class="times-up">TIME\'S UP!</span>';
-    timerStatus.textContent = 'FINISHED';
-    document.title = "TIME'S UP! - SynchroTimer";
-
     playAlarm();
+
+    // Show stream delay countdown
+    startStreamDelay();
+  }
+
+  function startStreamDelay() {
+    let delaySeconds = 5;
+
+    timerDigits.innerHTML =
+      '<span class="stream-delay-label">STREAM DELAY</span>' +
+      '<span class="stream-delay-count">' + delaySeconds + '</span>';
+    timerStatus.textContent = 'STREAM DELAY';
+    document.title = `STREAM DELAY ${delaySeconds}s - SynchroTimer`;
+
     updateUI();
+
+    const delayInterval = setInterval(() => {
+      delaySeconds--;
+
+      if (delaySeconds <= 0) {
+        clearInterval(delayInterval);
+        // Show final TIME'S UP
+        timerDigits.innerHTML = '<span class="times-up">TIME\'S UP!</span>';
+        timerStatus.textContent = 'FINISHED';
+        document.title = "TIME'S UP! - SynchroTimer";
+        playAlarm();
+        return;
+      }
+
+      const countEl = document.querySelector('.stream-delay-count');
+      if (countEl) countEl.textContent = delaySeconds;
+      document.title = `STREAM DELAY ${delaySeconds}s - SynchroTimer`;
+      playTick();
+    }, 1000);
   }
 
   // --- Audio ---

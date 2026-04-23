@@ -3,7 +3,7 @@
   "configurations": [
     {
       "name": "dev",
-      "runtimeExecutable": "node",
+      "runtimeExecutable": "C:\\Users\\Thoma\\AppData\\Roaming\\NodeJs\\node.exe",
       "runtimeArgs": ["server.js"],
       "port": 3000
     }
